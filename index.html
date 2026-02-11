@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>File Compressor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <h1>File Compressor</h1>
+        <p>Select one or more files and download them as a ZIP archive.</p>
+      </header>
+
+      <main>
+        <form
+          id="compress-form"
+          action="/compress"
+          method="post"
+          enctype="multipart/form-data"
+        >
+          <label class="file-input-label">
+            <span>Choose files</span>
+            <input
+              id="file-input"
+              type="file"
+              name="files"
+              multiple
+              required
+            />
+          </label>
+
+          <div id="file-list" class="file-list"></div>
+
+          <button type="submit" class="primary-btn">Compress &amp; Download</button>
+        </form>
+
+        <p id="status-text" class="status-text"></p>
+      </main>
+
+      <footer class="app-footer">
+        <small>Runs locally on your Mac using Python &amp; Flask.</small>
+      </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
